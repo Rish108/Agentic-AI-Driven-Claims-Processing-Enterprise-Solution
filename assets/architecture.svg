@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#444441" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect width="1600" height="900" fill="#FFFFFF"/>
+
+<text x="50" y="46" font-size="30" font-weight="bold" fill="#2C2C2A">Reference architecture: agentic document processing for claims</text>
+<text x="50" y="74" font-size="17" fill="#5F5E5A">The model proposes, the rules engine disposes, and humans own every coverage and payment decision</text>
+
+<rect x="50" y="100" width="330" height="115" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="68" y="128" font-size="14" font-weight="bold" fill="#0F6E56">L0</text>
+<text x="68" y="154" font-size="20" font-weight="bold" fill="#085041">Multi-channel ingestion</text>
+<text x="68" y="178" font-size="15" fill="#0F6E56">Portal, email, SFTP, fax, API</text>
+<text x="68" y="198" font-size="15" fill="#0F6E56">De-duplication · personal data masked</text>
+
+<rect x="440" y="100" width="330" height="115" rx="10" fill="#eef3fb" stroke="#1f4fd1" stroke-width="1.5"/>
+<text x="458" y="128" font-size="14" font-weight="bold" fill="#1f4fd1">L1</text>
+<text x="458" y="154" font-size="20" font-weight="bold" fill="#0e1b3d">Document pre-processing</text>
+<text x="458" y="178" font-size="15" fill="#1f4fd1">Deskew, denoise, bundle splitting</text>
+<text x="458" y="198" font-size="15" fill="#1f4fd1">Vision-based document classifier</text>
+
+<rect x="830" y="100" width="330" height="115" rx="10" fill="#eef3fb" stroke="#1f4fd1" stroke-width="1.5"/>
+<text x="848" y="128" font-size="14" font-weight="bold" fill="#1f4fd1">L2</text>
+<text x="848" y="154" font-size="20" font-weight="bold" fill="#0e1b3d">OCR, ICR and handwriting</text>
+<text x="848" y="178" font-size="15" fill="#1f4fd1">Layout-aware OCR + handwriting model</text>
+<text x="848" y="198" font-size="15" fill="#1f4fd1">Text, coordinates and confidence</text>
+
+<rect x="1220" y="100" width="330" height="115" rx="10" fill="#eef3fb" stroke="#1f4fd1" stroke-width="1.5"/>
+<text x="1238" y="128" font-size="14" font-weight="bold" fill="#1f4fd1">L3</text>
+<text x="1238" y="154" font-size="20" font-weight="bold" fill="#0e1b3d">Orchestrator agent</text>
+<text x="1238" y="178" font-size="15" fill="#1f4fd1">Plans extraction by document type</text>
+<text x="1238" y="198" font-size="15" fill="#1f4fd1">Routes to small or large model</text>
+
+<line x1="382" y1="157" x2="436" y2="157" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<line x1="772" y1="157" x2="826" y2="157" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1162" y1="157" x2="1216" y2="157" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1385 215 L1385 242 L370 242 L370 266" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+
+<rect x="50" y="270" width="640" height="190" rx="12" fill="#eef3fb" stroke="#1f4fd1" stroke-width="1.5"/>
+<text x="68" y="298" font-size="14" font-weight="bold" fill="#1f4fd1">L4</text>
+<text x="68" y="324" font-size="20" font-weight="bold" fill="#0e1b3d">Specialist extraction agents</text>
+<text x="68" y="346" font-size="14" fill="#1f4fd1">Schema-constrained JSON · every field returns value, page, bounding box, score</text>
+
+<rect x="66" y="362" width="142" height="78" rx="8" fill="#d6e2f8" stroke="#1f4fd1" stroke-width="1"/>
+<text x="78" y="392" font-size="16" font-weight="bold" fill="#0e1b3d">Medical</text>
+<text x="78" y="418" font-size="14" fill="#0e1b3d">ICD-10, CPT, NPI</text>
+<rect x="222" y="362" width="142" height="78" rx="8" fill="#d6e2f8" stroke="#1f4fd1" stroke-width="1"/>
+<text x="234" y="392" font-size="16" font-weight="bold" fill="#0e1b3d">Auto damage</text>
+<text x="234" y="418" font-size="14" fill="#0e1b3d">Parts and labor</text>
+<rect x="378" y="362" width="142" height="78" rx="8" fill="#d6e2f8" stroke="#1f4fd1" stroke-width="1"/>
+<text x="390" y="392" font-size="16" font-weight="bold" fill="#0e1b3d">Police report</text>
+<text x="390" y="418" font-size="14" fill="#0e1b3d">Parties, facts</text>
+<rect x="534" y="362" width="142" height="78" rx="8" fill="#d6e2f8" stroke="#1f4fd1" stroke-width="1"/>
+<text x="546" y="392" font-size="16" font-weight="bold" fill="#0e1b3d">Appraisal</text>
+<text x="546" y="418" font-size="14" fill="#0e1b3d">ACV, comparables</text>
+
+<rect x="740" y="270" width="380" height="190" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="758" y="298" font-size="14" font-weight="bold" fill="#0F6E56">L5</text>
+<text x="758" y="326" font-size="20" font-weight="bold" fill="#085041">Validation and reconciliation</text>
+<text x="758" y="354" font-size="15" fill="#0F6E56">Rules engine and code registries</text>
+<text x="758" y="376" font-size="15" fill="#0F6E56">Cross-document consistency checks</text>
+<text x="758" y="398" font-size="15" fill="#0F6E56">Second pass on critical fields</text>
+
+<rect x="1170" y="270" width="380" height="190" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="1188" y="298" font-size="14" font-weight="bold" fill="#0F6E56">L6</text>
+<text x="1188" y="326" font-size="20" font-weight="bold" fill="#085041">Confidence-based router</text>
+<text x="1188" y="354" font-size="15" fill="#0F6E56">Field criticality decides the route:</text>
+<text x="1188" y="376" font-size="15" fill="#0F6E56">Critical: amounts and medical codes</text>
+<text x="1188" y="398" font-size="15" fill="#0F6E56">Material: dates, parties · Descriptive: text</text>
+
+<line x1="692" y1="365" x2="736" y2="365" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1122" y1="365" x2="1166" y2="365" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+
+<path d="M1360 460 L1360 506" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1360 485 L930 485 L930 506" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<text x="1145" y="477" font-size="14" text-anchor="middle" fill="#444441">Low confidence</text>
+<text x="1372" y="492" font-size="14" fill="#444441">High confidence</text>
+
+<rect x="1170" y="510" width="380" height="115" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="1188" y="538" font-size="14" font-weight="bold" fill="#0F6E56">STP path</text>
+<text x="1188" y="564" font-size="20" font-weight="bold" fill="#085041">Auto-post</text>
+<text x="1188" y="588" font-size="15" fill="#0F6E56">Thresholds and checks met</text>
+<text x="1188" y="608" font-size="15" fill="#0F6E56">No human touch on safe fields</text>
+
+<rect x="740" y="510" width="380" height="115" rx="10" fill="#fdf1e6" stroke="#b45f18" stroke-width="1.5"/>
+<text x="758" y="538" font-size="14" font-weight="bold" fill="#8a4a12">L7</text>
+<text x="758" y="564" font-size="20" font-weight="bold" fill="#7a3f0e">HITL workbench</text>
+<text x="758" y="588" font-size="15" fill="#8a4a12">Side-by-side source highlighting</text>
+<text x="758" y="608" font-size="15" fill="#8a4a12">Reason codes · corrections are adjudicated</text>
+
+<rect x="50" y="510" width="640" height="115" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="68" y="538" font-size="14" font-weight="bold" fill="#0F6E56">L8</text>
+<text x="68" y="564" font-size="20" font-weight="bold" fill="#085041">Integration layer</text>
+<text x="68" y="588" font-size="15" fill="#0F6E56">Canonical record · API to claims platform</text>
+<text x="68" y="608" font-size="15" fill="#0F6E56">Legacy adapter, idempotent writes, audit ledger</text>
+
+<line x1="738" y1="567" x2="694" y2="567" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1360 625 L1360 650 L370 650 L370 629" fill="none" stroke="#444441" stroke-width="2" marker-end="url(#a)"/>
+<text x="865" y="674" font-size="14" text-anchor="middle" fill="#444441">Auto-posted fields join the canonical record</text>
+
+<rect x="50" y="700" width="1500" height="140" rx="12" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="70" y="730" font-size="20" font-weight="bold" fill="#2C2C2A">L9 · Governance, observability and MLOps (cross-cutting)</text>
+<text x="70" y="754" font-size="15" fill="#5F5E5A">Golden-set regression gate on every model or prompt change · kill-switch drills · fails safe to 100% manual routing</text>
+
+<rect x="71" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="156" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Model registry</text>
+<rect x="255" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="340" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Prompt versions</text>
+<rect x="439" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="524" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Golden-set gate</text>
+<rect x="623" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="708" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Drift detection</text>
+<rect x="807" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="892" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Calibration checks</text>
+<rect x="991" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="1076" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Model validation</text>
+<rect x="1175" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="1260" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Audit ledger</text>
+<rect x="1359" y="774" width="170" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="1444" y="802" font-size="15" font-weight="bold" text-anchor="middle" fill="#085041">Kill-switch</text>
+
+<rect x="50" y="862" width="16" height="16" rx="3" fill="#eef3fb" stroke="#1f4fd1" stroke-width="1.5"/>
+<text x="74" y="875" font-size="15" fill="#444441">AI models and agents</text>
+<rect x="330" y="862" width="16" height="16" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="354" y="875" font-size="15" fill="#444441">Deterministic controls</text>
+<rect x="640" y="862" width="16" height="16" rx="3" fill="#fdf1e6" stroke="#b45f18" stroke-width="1.5"/>
+<text x="664" y="875" font-size="15" fill="#444441">Human in the loop</text>
+</svg>
