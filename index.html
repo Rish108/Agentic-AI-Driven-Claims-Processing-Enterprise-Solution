@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic AI-Driven Claims Processing: Enterprise Solution · Rishabh Tanwar</title>
+<meta name="description" content="Agentic document processing for insurance claims: what I did on a live platform, and how I would build, control and scale it.">
+<meta property="og:title" content="Agentic AI-Driven Claims Processing: Enterprise Solution · Rishabh Tanwar">
+<meta property="og:description" content="Agentic document processing for insurance claims: what I did on a live platform, and how I would build, control and scale it.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #191919; --muted: #5c5f66; --navy: #0e1b3d; --blue: #1f4fd1; --blue-soft: #eef3fb;
+    --line: #e3e6ec; --paper: #ffffff; --tint: #f7f8fa; --accent: #d9772b; --red-soft: #fdf0ef;
+    --radius: 10px; --max: 1060px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--paper); }
+  a { color: var(--blue); text-underline-offset: 2px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 30px; margin-bottom: 8px; }
+  h3 { font-size: 21px; margin-bottom: 8px; }
+  p { margin: 0 0 14px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .lede { color: var(--muted); font-size: 18px; max-width: 760px; }
+
+  /* Hero */
+  header.hero { background: var(--navy); color: #fff; padding: 72px 0 64px; }
+  header.hero .eyebrow { color: #8fb0ff; }
+  header.hero h1 { font-size: clamp(34px, 5vw, 52px); max-width: 860px; font-weight: 650; }
+  header.hero .rule { width: 64px; height: 4px; background: var(--accent); border-radius: 2px; margin: 26px 0 22px; }
+  header.hero .sub { font-size: 19px; color: #d5dcf0; max-width: 760px; }
+  .who { margin-top: 28px; font-size: 16px; color: #d5dcf0; }
+  .who strong { color: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
+  .btn.primary { background: #fff; color: var(--navy); }
+  .btn.ghost { border: 1px solid #6f80b3; color: #fff; }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+  section.tint { background: var(--tint); }
+
+  /* Case in 60 seconds */
+  .answer { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; margin-top: 24px; }
+  .answer ol { margin: 0; padding-left: 20px; }
+  .answer li { margin-bottom: 10px; }
+  .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+  .stat .num { font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat .txt { font-size: 14px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .stat.wide { grid-column: span 2; }
+  .files { margin-top: 22px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+
+  /* Findings */
+  .finding { display: grid; grid-template-columns: 300px 1fr; gap: 36px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+  .finding:first-of-type { border-top: 0; }
+  .finding .n { font-size: 14px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .figure a { display: block; }
+  .figure { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+
+  /* Weakest */
+  .weak { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: start; margin-top: 24px; }
+  .weak ul { margin: 0; padding-left: 0; list-style: none; }
+  .weak li { background: var(--red-soft); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; font-size: 16px; }
+  .weak li strong { display: block; margin-bottom: 2px; }
+
+  /* How I work */
+  table { width: 100%; border-collapse: collapse; font-size: 16px; margin-top: 20px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td em { color: var(--muted); }
+  .note { margin-top: 24px; background: var(--blue-soft); border-radius: var(--radius); padding: 18px 20px; font-size: 16px; }
+
+  /* Repository */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .card { display: block; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; text-decoration: none; color: var(--ink); background: #fff; }
+  .card:hover { border-color: var(--blue); }
+  .card .t { font-weight: 650; color: var(--blue); margin-bottom: 4px; }
+  .card .d { font-size: 15px; color: var(--muted); line-height: 1.45; }
+
+  footer { padding: 40px 0 56px; font-size: 14px; color: var(--muted); }
+  footer p { max-width: 820px; }
+
+  @media (max-width: 860px) {
+    .answer, .weak, .finding { grid-template-columns: 1fr; gap: 20px; }
+    .cards { grid-template-columns: 1fr; }
+    header.hero { padding: 52px 0 48px; }
+    section { padding: 48px 0; }
+    h2 { font-size: 26px; }
+  }
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat.wide { grid-column: auto; }
+    th, td { padding: 9px 6px; font-size: 15px; }
+  }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .box { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; background: var(--paper); }
+  .box h3 { font-size: 18px; }
+  .box ul { margin: 0; padding-left: 20px; }
+  .box li { margin-bottom: 8px; font-size: 16px; }
+  .scroll { overflow-x: auto; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Agentic AI claims processing · BFSI transformation and product</p>
+    <h1>AI reads the documents. People own the decisions.</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="sub">Agentic document processing for insurance claims: what I did on a live platform, and how I would make the business case, control it and scale it across an enterprise.</p>
+    <p class="who"><strong>Rishabh Tanwar</strong> · Strategy Manager · 9 years across industrial B2B, digital platforms and AI-enabled services</p>
+    <div class="actions">
+      <a class="btn primary" href="demo/index.html">Try the review-screen demo</a>
+      <a class="btn ghost" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/case/README.md">Case summary</a>
+      <a class="btn ghost" href="case/idp-platform-deck.pdf">Executive deck (PDF)</a>
+      <a class="btn ghost" href="model/idp_model.xlsx">Excel model</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/rishabhtanwar">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <p class="eyebrow">What I did</p>
+    <h2>An agentic document platform, live for two US insurance carriers</h2>
+    <p class="lede">Delivered at a business process management (BPM) firm.</p>
+    <div class="two">
+      <div class="box">
+        <h3>The platform</h3>
+        <ul>
+          <li>Agent-based extraction from claim documents</li>
+          <li>Confidence routing to human review</li>
+          <li>Staged rollout, from shadow running to auto-posting</li>
+          <li>Formal risk and information-security sign-off</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>My part</h3>
+        <ul>
+          <li>Discovery and business case</li>
+          <li>Staged rollout and adoption</li>
+          <li>Backlog ownership, user stories and acceptance criteria</li>
+          <li>User acceptance testing and go-live sign-off</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Everything below is a reference design and a modelled case.</strong> It shows how I would build and scale this kind of platform. The figures are not results from the live platform.</div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <p class="eyebrow">The case in 60 seconds · modelled</p>
+    <h2>Build the control layer, and let each field earn automation</h2>
+    <div class="answer">
+      <ol>
+        <li><strong>Problem.</strong> Adjusters spend 40% of their time on documents, and a quarter of documents need manual intervention (scenario baseline).</li>
+        <li><strong>Solution.</strong> Agents extract, rules check, and doubtful or high-consequence fields go to a person.</li>
+        <li><strong>Autonomy.</strong> Shadow, then assisted, then straight-through, one field and document type at a time.</li>
+        <li><strong>Money.</strong> 100,000 documents a month; $900k build; released gate by gate.</li>
+        <li><strong>Commercials.</strong> A services provider must move from per-head to per-document pricing before scaling.</li>
+      </ol>
+      <div class="stats">
+        <div class="stat"><div class="num">8.0 → 2.4</div><div class="txt">reviewer minutes per document (base)</div></div>
+        <div class="stat"><div class="num">$1.08M</div><div class="txt">net yearly saving, offshore team, full ramp</div></div>
+        <div class="stat"><div class="num">20 mo</div><div class="txt">payback offshore; 4 months for a US onshore team</div></div>
+        <div class="stat"><div class="num">~67k</div><div class="txt">documents a month to break even offshore</div></div>
+        <div class="stat wide"><div class="num">−$581k to $1.57M</div><div class="txt">three-year NPV offshore, downside to upside. The downside loses money, which is why funding is gated.</div></div>
+      </div>
+    </div>
+    <p class="files">
+      <a href="case/idp-platform-deck.pdf">Executive deck (PDF)</a>
+      <a href="case/idp-platform-backup.pdf">Backup document (PDF)</a>
+      <a href="model/idp_model.xlsx">Excel model (.xlsx)</a>
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Three things this case shows</p>
+    <h2>What a transformation leader should take from it</h2>
+    <div class="finding">
+      <div><p class="n">01</p><h3>Half of the remaining effort sits at the review screen</h3>
+      <p>In the base case, 1.2 of the remaining 2.4 minutes is checking flagged fields. That makes screen design a product priority.</p></div>
+      <div class="figure"><a href="assets/charts/minutes_per_document.png"><img src="assets/charts/minutes_per_document.png" alt="Bar chart: reviewer minutes per document fall from 8.0 today to 4.1, 2.4 or 1.5" loading="lazy"></a></div>
+    </div>
+    <div class="finding">
+      <div><p class="n">02</p><h3>Measure the baseline before buying the model</h3>
+      <p>Handling time, cost per person and volume move the return most. A 20% lower baseline takes offshore NPV from $877k to $52k.</p></div>
+      <div class="figure"><a href="assets/charts/sensitivity_tornado.png"><img src="assets/charts/sensitivity_tornado.png" alt="Tornado chart: baseline handling time, cost per FTE and volume move NPV most" loading="lazy"></a></div>
+    </div>
+    <div class="finding">
+      <div><p class="n">03</p><h3>Change the price before you scale</h3>
+      <p>Priced per head, automation turns a $1.0M yearly margin into a small loss. Priced per document, the client pays 18% less and the provider earns $1.5M, before recovering build cost.</p></div>
+      <div class="figure"><a href="assets/charts/pricing_models.png"><img src="assets/charts/pricing_models.png" alt="Bar chart: margin of 1.00 million today, minus 0.17 per head after automation, 1.50 per document" loading="lazy"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <p class="eyebrow">Reference design</p>
+    <h2>The model proposes, the rules dispose, people decide</h2>
+    <div class="figure" style="margin-top:22px"><a href="assets/architecture.png"><img src="assets/architecture.png" alt="Ten-layer architecture from ingestion through extraction agents, validation, confidence routing, human review and integration, with governance across all layers" loading="lazy"></a></div>
+    <p style="margin-top:18px"><a href="demo/index.html">Try the review screen on synthetic documents →</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Where the plan is weakest</p>
+    <h2>What I would test before committing money</h2>
+    <div class="weak">
+      <ul>
+        <li><strong>Thin offshore economics</strong>Low labour cost leaves little room. Below about 67,000 documents a month, buy a packaged tool instead.</li>
+        <li><strong>Estimated inputs</strong>Handling time, costs and straight-through share are assumptions until a baseline study replaces them.</li>
+        <li><strong>Capacity is not cash</strong>The saving needs a redeployment, attrition or growth plan, or it stays on a slide.</li>
+        <li><strong>Confident errors</strong>Confidence routing cannot catch them. Random audit can, but only after posting.</li>
+      </ul>
+      <div class="figure"><a href="assets/charts/cumulative_cash_offshore.png"><img src="assets/charts/cumulative_cash_offshore.png" alt="Line chart: offshore cumulative cash over three years; the downside stays negative" loading="lazy"></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <p class="eyebrow">How I would scale it</p>
+    <h2>One platform, many use cases, each passing the same gates</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Across BFSI</th><th>Reused</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr><td>KYC and onboarding</td><td>Classify, extract, review</td><td>Identity checks, screening, AML escalation</td></tr>
+        <tr><td>Loan and mortgage origination</td><td>Income and collateral documents</td><td>Fair-lending tests, explainable declines</td></tr>
+        <tr><td>Trade finance</td><td>Multi-document consistency</td><td>Discrepancy rules, sanctions screening</td></tr>
+        <tr><td>Commercial underwriting</td><td>Broker packs and loss runs</td><td>Appetite rules; underwriter judgement stays central</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:18px"><a href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/playbook/OPERATING_MODEL.md">Operating model: ownership, intake, stage gates and metrics →</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">How I work</p>
+    <h2>Recognised frameworks, applied with numbers</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Rule</th><th>Builds on</th></tr></thead>
+      <tbody>
+        <tr><td>Rank work by cost of delay over job size</td><td>Weighted Shortest Job First (SAFe)</td></tr>
+        <tr><td>Earn autonomy per field, with sampled evidence</td><td>Rule of three; calibration research</td></tr>
+        <tr><td>Treat every document as untrusted input</td><td>OWASP Top 10 for LLM applications</td></tr>
+        <tr><td>Design against rubber-stamping</td><td>Automation-bias research (Parasuraman and Manzey)</td></tr>
+        <tr><td>Modernise around the legacy system</td><td>Strangler Fig pattern</td></tr>
+        <tr><td>Run adoption as a workstream</td><td>Prosci ADKAR</td></tr>
+        <tr><td>Govern from the first sprint</td><td>NIST AI RMF; NAIC AI model bulletin</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note"><strong>Built with AI assistance.</strong> An AI assistant helped draft the documents, model code and demo from my brief.</div>
+    <p style="margin-top:18px"><a href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/playbook/PLAYBOOK.md">All ten rules, with sources →</a></p>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <p class="eyebrow">Inside the repository</p>
+    <h2>The backup behind every claim</h2>
+    <div class="cards">
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/case/README.md"><div class="t">The case in brief</div><div class="d">Options, business case, stage gates, assumptions.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/product/PRD.md"><div class="t">Product requirements</div><div class="d">Users, requirements, success measures, releases.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/product/BACKLOG.md"><div class="t">Backlog and stories</div><div class="d">Prioritised epics and acceptance criteria.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/product/UAT_GO_LIVE.md"><div class="t">UAT and go-live</div><div class="d">Test sets, exit criteria, sign-offs, rollback.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/design/ARCHITECTURE.md"><div class="t">Architecture</div><div class="d">Ten layers, fail-safes and design decisions.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/design/HITL_WORKBENCH.md"><div class="t">Human-in-the-loop design</div><div class="d">Review screen, reason codes and feedback loop.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/governance/GUARDRAILS.md"><div class="t">Guardrails and incidents</div><div class="d">Changing formats, accuracy assurance, runbook.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/blob/main/governance/RISK_AND_CONTROLS.md"><div class="t">Risk and controls</div><div class="d">Control matrix, three lines, regulatory map.</div></a>
+      <a class="card" href="https://github.com/Rish108/Agentic-AI-Driven-Claims-Processing-Enterprise-Solution/tree/main/model"><div class="t">Models</div><div class="d">Python and formula-based Excel that agree.</div></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Portfolio work. It contains no client data or employer documents, names no employer or client, and is not affiliated with or endorsed by any of them. The demo uses invented documents. Financial figures are modelled assumptions, not achieved results. Nothing here is legal advice.</p>
+    <p>Code under the MIT licence; documents, charts and PDFs under CC BY 4.0. © 2026 Rishabh Tanwar · <a href="https://github.com/Rish108">github.com/Rish108</a></p>
+  </div>
+</footer>
+</body>
+</html>
